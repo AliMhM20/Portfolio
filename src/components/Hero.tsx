@@ -3,12 +3,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import me1Img from '../assets/Me1.png';
+import me1Img from '../assets/Me1.webp';
 
 export const Hero: React.FC = () => {
   const { content, language, isRtl } = useLanguage();
   const [emailInput, setEmailInput] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -159,7 +160,13 @@ export const Hero: React.FC = () => {
                   <img
                     src={me1Img}
                     alt="Ali Mohamadi"
-                    className="max-h-[118%] sm:max-h-[126%] object-contain object-bottom filter grayscale contrast-110 drop-shadow-2xl select-none"
+                    width={1000}
+                    height={1084}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    onLoad={() => setImgLoaded(true)}
+                    className={`max-h-[118%] sm:max-h-[126%] object-contain object-bottom filter grayscale contrast-110 drop-shadow-2xl select-none transition-opacity duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
                     draggable={false}
                   />
                 </div>
